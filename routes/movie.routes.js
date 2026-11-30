@@ -42,9 +42,12 @@ router.put("/:id", async (req, res) => {
     const updatedMovie = await Movie.findByIdAndUpdate(
       id,
       req.body,
-      { new: true }
+      {
+        new: true,
+        runValidators: true
+      }
     );
-
+    
     if (!updatedMovie) {
       return res.status(404).json({ error: "Película no encontrada" });
     }
